@@ -1,0 +1,129 @@
+/* ==========================================================
+   MediCare — Animations
+   ========================================================== */
+
+/* ---------- Keyframes ---------- */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(97, 196, 216, 0.6); }
+  50% { box-shadow: 0 0 0 7px rgba(97, 196, 216, 0); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.94) translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shine {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to { transform: translateX(220%) skewX(-20deg); }
+}
+
+/* ---------- Utility classes ---------- */
+.anim-fade-up { animation: fade-up var(--t-slow) var(--ease) both; }
+.anim-fade-in { animation: fade-in var(--t-slow) var(--ease) both; }
+.anim-scale-in { animation: scale-in var(--t-slow) var(--ease) both; }
+.anim-float { animation: float 5s ease-in-out infinite; }
+.anim-shake { animation: shake 0.45s ease; }
+
+/* تأخير للـ stagger: style="--delay: 0.2s" */
+[style*="--delay"] { animation-delay: var(--delay); }
+
+/* ---------- Reveal on scroll ----------
+   حطي data-reveal على أي عنصر، و animations.js بيضيف is-visible */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--t-slow) var(--ease),
+              transform var(--t-slow) var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+
+[data-reveal="left"] { transform: translateX(-32px); }
+[data-reveal="right"] { transform: translateX(32px); }
+[data-reveal="scale"] { transform: scale(0.94); }
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Animated gradient background ---------- */
+.bg-animated {
+  background-size: 200% 200%;
+  animation: gradient-shift 14s ease infinite;
+}
+
+/* ---------- Shine effect على الأزرار الأساسية ---------- */
+.btn--primary::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+}
+
+.btn--primary:hover::before { animation: shine 0.8s var(--ease); }
+
+/* ---------- Success checkmark ---------- */
+.check-draw {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: draw 0.5s 0.15s ease forwards;
+}
+
+/* لو المستخدم مش عايز حركة: العناصر تظهر على طول */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; }
+}

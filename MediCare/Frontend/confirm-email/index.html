@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <!-- لينك الإيميل بيفتح /confirm-email?email=..&token=.. ، وده بيحوّل لـ ../confirm-email.html ويحافظ على الـ query -->
+  <script>location.replace("../confirm-email.html" + location.search);</script>
+</head>
+<body>Redirecting... <a href="../confirm-email.html">Continue</a></body>
+</html>

@@ -1,0 +1,94 @@
+
+
+/* ==========================================================
+   MediCare — Design Tokens
+   ========================================================== */
+
+:root {
+  /*-------------- fonts declartion --------- */
+
+  --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  
+  /* ---------- Brand colors ---------- */
+  --primary: #4a90d9;          /* Soft Medical Blue */
+  --primary-dark: #3a7bc0;     /* hover */
+  --sky: #b9ddf5;              /* Light Sky Blue */
+  --white: #ffffff;
+  --bg: #f3f8fc;               /* Soft Background */
+  --navy: #1d3048;             /* Deep Navy */
+  --navy-light: #284265;       /* gradient end for dark panels */
+  --cyan: #61c4d8;             /* Muted Cyan (accent) */
+
+  /* ---------- Text ---------- */
+  --text: #1d3048;
+  --text-muted: #5b6b7f;
+  --text-soft: #8a98a8;        /* placeholders */
+
+  /* ---------- Borders & surfaces ---------- */
+  --border: #dce9f3;
+  --surface: #ffffff;
+  --surface-soft: #fafcfe;     /* cards inside white containers */
+  --page-bg: #f7fbfe;
+
+  /* ---------- Status colors ---------- */
+  --success: #0b7a4b;
+  --success-bg: #eafbf3;
+  --success-border: #a8ebcb;
+  --warning: #b45309;
+  --warning-bg: #fff4e5;
+  --danger: #d64545;
+  --danger-bg: #fdeeee;
+
+  /* ---------- Gradients ---------- */
+  --grad-brand: linear-gradient(135deg, var(--primary), var(--cyan));
+  --grad-dark: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 100%);
+
+  /* ---------- Fonts ---------- */
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---------- Type scale (fluid) ---------- */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --fs-3xl: clamp(1.875rem, 1.3rem + 2vw, 2.75rem);
+  --fs-hero: clamp(2.25rem, 1.4rem + 4vw, 4rem);
+
+  /* ---------- Spacing ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-sm: 0 2px 8px rgba(29, 48, 72, 0.05);
+  --shadow-md: 0 10px 30px rgba(29, 48, 72, 0.08);
+  --shadow-lg: 0 20px 50px rgba(29, 48, 72, 0.14);
+  --shadow-primary: 0 8px 20px rgba(74, 144, 217, 0.35);
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 0.18s;
+  --t-base: 0.35s;
+  --t-slow: 0.7s;
+
+  /* ---------- Layout ---------- */
+  --container: 1180px;
+  --navbar-h: 72px;
+  --z-navbar: 100;
+  --z-modal: 200;
+}

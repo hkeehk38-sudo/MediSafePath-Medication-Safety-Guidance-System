@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physician Schedule | MediCare MD</title>
+
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/doctor.css">
+  <link rel="stylesheet" href="../css/doctor-theme.css">
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script>Auth.require("Doctor");</script>
+</head>
+<body class="dr-theme">
+  <div class="dash">
+
+    <!-- Mobile top bar -->
+    <header class="mobile-bar">
+      <a href="dashboard.html" class="logo">
+        <span class="logo__mark">+</span>
+        <span class="logo__text">MediCare MD</span>
+      </a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </header>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ===================== Sidebar ===================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <span class="logo__mark">+</span>
+        <div><strong>MediCare MD</strong><small>Clinical Workspace</small></div>
+      </div>
+
+      <div class="profile">
+        <span class="avatar avatar--navy" id="profileAvatar">DR</span>
+        <div><strong id="profileName">Doctor</strong><small id="profileSub">Loading...</small></div>
+      </div>
+
+      <nav class="side-nav" aria-label="Doctor workspace">
+        <button type="button" class="side-link is-active" data-nav="appointments">Appointments &amp; Calendar</button>
+        <button type="button" class="side-link" data-nav="pending">
+          Pending Requests <span class="count-badge" id="pendingBadge">0</span>
+        </button>
+        <button type="button" class="side-link" data-nav="hours">Working Hours &amp; Leave</button>
+        <button type="button" class="side-link" data-nav="profile">My Professional Profile</button>
+        <button type="button" class="side-link" data-nav="prescriptions">Prescription Management</button>
+        <button type="button" class="side-link" data-nav="certificates">My Certificates</button>
+        <a href="exam.html" class="side-link side-link--studio">Exam &amp; Rx Studio &rarr;</a>
+      </nav>
+
+      <div class="sidebar__foot">
+        <a href="../login.html" class="btn btn--outline btn--block" data-signout>Exit Workspace</a>
+      </div>
+    </aside>
+
+    <!-- ===================== Main ===================== -->
+    <main class="dash-main">
+
+      <header class="page-head card">
+        <div>
+          <h1>Physician Clinical Schedule</h1>
+          <p>Manage daily consultations, review patient histories, and launch medical examinations.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Schedule view">
+          <button type="button" class="seg-btn is-active" data-view="list">List View</button>
+          <button type="button" class="seg-btn" data-view="calendar">Weekly Calendar</button>
+        </div>
+      </header>
+
+      <section class="stats-row" aria-label="Summary">
+        <div class="stat card"><span>Today's Confirmed</span><strong class="blue" id="statToday">0</strong></div>
+        <div class="stat card"><span>Pending Requests</span><strong class="orange" id="statPending">0</strong></div>
+        <div class="stat card"><span>Completed (Last 7 Days)</span><strong id="statCompleted">0</strong></div>
+        <div class="stat card"><span>Consultation Fee</span><strong id="statFee">—</strong></div>
+      </section>
+
+      <!-- ========== Section 1: Appointments ========== -->
+      <section class="section-view" data-section="appointments">
+
+        <!-- List view -->
+        <div class="panel card" id="listView">
+          <div class="panel__head">
+            <h2>Assigned Appointments Queue</h2>
+            <p>Click <strong>Start Medical Visit</strong> on any confirmed appointment</p>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Date &amp; Time</th>
+                  <th>Allergy / History Alert</th>
+                  <th>Status</th>
+                  <th>Clinical Actions</th>
+                </tr>
+              </thead>
+              <tbody id="queueBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Weekly calendar -->
+        <div class="panel card" id="calendarView" hidden>
+          <div class="panel__head"><h2 id="calendarTitle">Weekly Clinic Calendar</h2></div>
+          <div class="week" id="weekGrid"></div>
+        </div>
+      </section>
+
+      <!-- ========== Section 2: Pending ========== -->
+      <section class="section-view" data-section="pending" hidden>
+        <div class="panel card">
+          <div class="panel__head panel__head--stack">
+            <div>
+              <h2>Pending Appointment Requests</h2>
+              <p>Review patient clinical summary before confirming or declining consultation slots.</p>
+            </div>
+          </div>
+          <div class="request-list" id="pendingList"></div>
+        </div>
+      </section>
+
+      <!-- ========== Section 3: Hours & Leave ========== -->
+      <section class="section-view" data-section="hours" hidden>
+        <div class="hours-grid">
+
+          <div class="panel card panel--pad">
+            <h2>Weekly Working Hours &amp; Slot Duration</h2>
+            <p class="panel__sub">Configure active consultation days and clinic shift windows.</p>
+
+            <div class="hours-list" id="hoursList"></div>
+
+            <div class="hours-foot">
+              <div class="field slot-field">
+                <label class="field__label" for="slotMinutes">Slot duration</label>
+                <select class="select" id="slotMinutes">
+                  <option value="15">15 minutes</option>
+                  <option value="20">20 minutes</option>
+                  <option value="30">30 minutes</option>
+                  <option value="45">45 minutes</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn--primary btn--lg" id="saveHours">Save Schedule Settings</button>
+            </div>
+          </div>
+
+          <div class="panel card panel--pad">
+            <h2>Vacation &amp; Leave Blocks</h2>
+            <p class="panel__sub">Block dates to automatically pause patient booking during conferences or leave.</p>
+
+            <form class="leave-form" id="leaveForm" novalidate>
+              <div class="leave-dates">
+                <div class="field">
+                  <label class="field__label" for="leaveStart">Start Date</label>
+                  <input class="input" type="date" id="leaveStart">
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="leaveEnd">End Date</label>
+                  <input class="input" type="date" id="leaveEnd">
+                  <span class="field__error"></span>
+                </div>
+              </div>
+              <div class="field">
+                <input class="input" type="text" id="leaveReason" placeholder="Reason (e.g., European Cardiology Congress)" aria-label="Reason">
+                <span class="field__error"></span>
+              </div>
+              <button type="submit" class="btn btn--dark btn--block">+ Schedule Leave Block</button>
+            </form>
+
+            <div class="leave-list" id="leaveList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Section 4: Professional Profile ========== -->
+      <section class="section-view" data-section="profile" hidden>
+        <div class="panel card panel--pad">
+          <h2>My Professional Profile</h2>
+          <p class="panel__sub">Update the public information patients see when they browse the doctor directory.</p>
+          <form id="doctorProfileForm" class="profile-form" novalidate>
+            <div class="field"><label class="field__label" for="doctorFullName">Full name</label><input class="input" id="doctorFullName" name="fullName" required minlength="2" maxlength="160"></div>
+            <div class="field"><label class="field__label" for="doctorPhone">Phone number</label><input class="input" id="doctorPhone" name="phoneNumber" type="tel" required minlength="5" maxlength="30"></div>
+            <div class="field"><label class="field__label" for="doctorCity">City</label><input class="input" id="doctorCity" name="city" required minlength="2" maxlength="80"></div>
+            <div class="field"><label class="field__label" for="doctorFee">Consultation fee</label><input class="input" id="doctorFee" name="consultationFee" type="number" min="0" max="100000" step="0.01" required></div>
+            <div class="field profile-form__full"><label class="field__label" for="doctorBio">Professional bio</label><textarea class="input" id="doctorBio" name="bio" rows="4" maxlength="1000"></textarea></div>
+            <div class="field profile-form__full"><span class="field__label">Specializations</span><div id="doctorSpecializations" class="spec-chips"></div><span class="field__hint">Assigned by the clinic admin. Contact the admin if they need to change.</span></div>
+            <div class="profile-form__actions"><button type="submit" class="btn btn--primary">Save Professional Profile</button></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========== Section 5: Prescription Management ========== -->
+      <section class="section-view" data-section="prescriptions" hidden>
+        <div class="panel card panel--pad">
+          <div class="panel__head panel__head--stack">
+            <div>
+              <h2>Prescription Management</h2>
+              <p class="panel__sub">Review prescriptions you issued, replace an active prescription with a new version, or cancel it with a documented reason.</p>
+            </div>
+            <button type="button" class="btn btn--outline" id="refreshDoctorPrescriptions">Refresh</button>
+          </div>
+          <div id="doctorPrescriptionsList" aria-live="polite">Loading prescriptions...</div>
+        </div>
+      </section>
+
+      <!-- ========== Section 6: Doctor Certificates ========== -->
+      <section class="section-view" data-section="certificates" hidden>
+        <div class="panel card panel--pad">
+          <h2>My Professional Certificates</h2>
+          <p class="panel__sub">Upload and manage the certificates submitted for verification. Approved or under-review certificates may be protected from deletion by the server.</p>
+          <form id="doctorCertificateForm" class="form-grid" enctype="multipart/form-data" novalidate>
+            <div class="field">
+              <label class="field__label" for="certificateType">Certificate type</label>
+              <select class="input" id="certificateType" name="certificateType" required>
+                <option value="1">Graduation Certificate</option>
+                <option value="2">Professional Board Certificate</option>
+                <option value="3">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="certificateFile">Certificate file (PDF, JPEG or PNG, max 10 MB)</label>
+              <input class="input" id="certificateFile" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg" required>
+            </div>
+            <div><button class="btn btn--primary" id="certificateUploadBtn" type="submit">Upload Certificate</button></div>
+          </form>
+          <div id="doctorCertificatesList" aria-live="polite" style="margin-top:22px">Loading certificates...</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle"></dialog>
+
+  <script src="../js/validation.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+    <script src="../js/doctor.js"></script>
+</body>
+</html>

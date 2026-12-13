@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doctor Management | MediCare Admin</title>
+
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/portal.css" />
+    <link rel="stylesheet" href="../css/patient-theme.css">
+    <link rel="stylesheet" href="../css/admin-theme.css">
+  </head>
+  <body class="pt-theme pt-inner ad-theme">
+    <div class="app">
+      <!-- ===== Sidebar ===== -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">+</div>
+          <div>
+            <div class="brand-name">MediCare Admin</div>
+            <div class="brand-sub">Operations Console</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a class="nav-link" href="Analytics.html">Analytics &amp; Reports</a>
+          <a class="nav-link active" href="Doctor.html"
+            >Doctor Management
+            <span class="nav-badge is-amber" id="pendingBadge">2</span></a
+          >
+          <a class="nav-link" href="Patient.html">Patient Management</a>
+          <a class="nav-link" href="Specialty.html">Specialty Management</a>
+          <a class="nav-link" href="All-Appointments.html">All Appointments</a>
+          <a class="nav-link" href="Clinic-Settings.html">Clinic Settings</a>
+                  <a class="nav-link" href="Operations.html">System Operations</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a class="btn btn-block" href="../login.html" data-signout>Exit Admin Console</a>
+        </div>
+      </aside>
+
+      <!-- ===== Main content ===== -->
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">
+              Doctor Credentialing &amp; Staff Management
+            </h1>
+            <p class="page-sub">
+              MediCare Clinic Network • Real-time performance, revenue &amp;
+              medical staffing oversight
+            </p>
+          </div>
+          <div class="header-actions">
+            <select class="select" aria-label="Reporting period">
+              <option>Full Year 2026</option>
+            </select>
+            <button class="btn" type="button" data-export="pdf">
+              Export PDF
+            </button>
+            <button class="btn btn-primary" type="button" data-export="excel">
+              Export Excel
+            </button>
+          </div>
+        </header>
+
+        <!-- Pending approvals -->
+        <section class="card">
+          <div class="card-header is-amber">
+            <div>
+              <h2 class="card-title">Pending Doctor Credential Approvals</h2>
+              <p class="card-sub">
+                Inspect submitted graduation &amp; board certificates before
+                granting clinical privileges.
+              </p>
+            </div>
+          </div>
+
+          <div id="pendingList"><p class="cell-muted">Loading pending doctor applications…</p></div>
+        </section>
+
+        <!-- Active physicians -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Active Clinic Physicians</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Doctor Name</th>
+                  <th>Specialty</th>
+                  <th>City</th>
+                  <th>Fee</th>
+                  <th>Status</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="activeDoctors"><tr><td colspan="6" class="cell-muted">Loading approved doctors…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/portal.js"></script>
+  </body>
+</html>

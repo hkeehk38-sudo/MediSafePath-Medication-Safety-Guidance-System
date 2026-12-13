@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Management | MediCare Admin</title>
+
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/portal.css" />
+    <link rel="stylesheet" href="../css/patient-theme.css">
+    <link rel="stylesheet" href="../css/admin-theme.css">
+  </head>
+  <body class="pt-theme pt-inner ad-theme">
+    <div class="app">
+      <!-- ===== Sidebar ===== -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">+</div>
+          <div>
+            <div class="brand-name">MediCare Admin</div>
+            <div class="brand-sub">Operations Console</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a class="nav-link" href="Analytics.html">Analytics &amp; Reports</a>
+          <a class="nav-link" href="Doctor.html"
+            >Doctor Management <span class="nav-badge is-amber">2</span></a
+          >
+          <a class="nav-link active" href="Patient.html">Patient Management</a>
+          <a class="nav-link" href="Specialty.html">Specialty Management</a>
+          <a class="nav-link" href="All-Appointments.html">All Appointments</a>
+          <a class="nav-link" href="Clinic-Settings.html">Clinic Settings</a>
+                  <a class="nav-link" href="Operations.html">System Operations</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a class="btn btn-block" href="../login.html" data-signout>Exit Admin Console</a>
+        </div>
+      </aside>
+
+      <!-- ===== Main content ===== -->
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Outpatient Registry Management</h1>
+            <p class="page-sub">
+              MediCare Clinic Network • Real-time performance, revenue &amp;
+              medical staffing oversight
+            </p>
+          </div>
+          <div class="header-actions">
+            <select class="select" aria-label="Reporting period">
+              <option>Full Year 2026</option>
+            </select>
+            <button class="btn" type="button" data-export="pdf">
+              Export PDF
+            </button>
+            <button class="btn btn-primary" type="button" data-export="excel">
+              Export Excel
+            </button>
+          </div>
+        </header>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Registered Patient Directory</h2>
+              <p class="card-sub">
+                Search outpatient records and inspect demographic profiles.
+              </p>
+            </div>
+            <input
+              class="input table-search"
+              id="patientSearch"
+              type="text"
+              placeholder="Search patient name or ID..."
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Patient ID &amp; Name</th>
+                  <th>Age / Gender</th>
+                  <th>Phone</th>
+                  <th>Account Status</th>
+                  <th class="col-actions">Profile</th>
+                </tr>
+              </thead>
+              <tbody id="patientRows"><tr><td colspan="5" class="cell-muted">Loading patient accounts…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/portal.js"></script>
+  </body>
+</html>

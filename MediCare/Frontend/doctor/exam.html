@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam &amp; Rx Studio | MediCare MD</title>
+
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/studio.css">
+  <link rel="stylesheet" href="../css/doctor-theme.css">
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script>Auth.require("Doctor");</script>
+</head>
+<body class="dr-theme dr-studio">
+  <div class="studio">
+
+    <!-- لو مفيش موعد صالح للفحص -->
+    <div class="studio-empty card" id="studioEmpty" hidden>
+      <h1>Exam &amp; Rx Studio</h1>
+      <p id="emptyMsg"></p>
+      <a href="dashboard.html" class="btn btn--primary">&larr; Back to Doctor Schedule</a>
+    </div>
+
+    <div id="studioMain" hidden>
+
+      <!-- ===================== Encounter header ===================== -->
+      <header class="enc-head card">
+        <div class="enc-head__info">
+          <a href="dashboard.html" class="btn btn--outline btn--sm">&larr; Doctor Schedule</a>
+          <div>
+            <p class="enc-head__meta">
+              <span class="badge">Active Clinical Encounter</span>
+              <span id="encMeta"></span>
+            </p>
+            <h1 id="encPatient"></h1>
+          </div>
+        </div>
+
+        <div class="steps-toggle" role="group" aria-label="Encounter steps">
+          <button type="button" class="step-btn is-active" data-go="1" aria-current="step">1. Clinical Examination &amp; Record</button>
+          <button type="button" class="step-btn" data-go="2">2. Prescription Editor &amp; Publish</button>
+        </div>
+      </header>
+
+      <!-- ===================== Step 1: Examination ===================== -->
+      <section class="studio-grid studio-grid--exam step-view" data-step="1">
+
+        <aside class="side-stack">
+          <div class="alert-card" id="alertCard"></div>
+
+          <div class="card side-card">
+            <h2 class="card-title">Patient Clinical Summary</h2>
+            <div class="vitals" id="vitals"></div>
+            <div class="kv"><h4>Medical History</h4><p id="sumConditions"></p></div>
+          </div>
+
+          <div class="card side-card">
+            <h2 class="card-title">Prior Medical Records</h2>
+            <div class="records" id="recordsList"></div>
+          </div>
+        </aside>
+
+        <form class="card form-card" id="recordForm" novalidate>
+          <h2>Clinical Examination &amp; Medical Record Entry</h2>
+          <p class="form-card__sub" id="linkedNote"></p>
+          <div class="form-alert form-alert--info" id="startNotice" hidden></div>
+          <div class="form-alert" id="recordAlert" role="alert" hidden></div>
+
+          <div class="form-row form-row--2">
+            <div class="field">
+              <label class="field__label" for="f-symptoms">Presenting Symptoms <span class="req">*</span></label>
+              <textarea class="textarea" id="f-symptoms" placeholder="Describe the patient's complaints, onset and duration"></textarea>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-diagnosis">Primary Clinical Diagnosis (ICD-10) <span class="req">*</span></label>
+              <textarea class="textarea" id="f-diagnosis" placeholder="e.g., Essential Hypertension (I10)"></textarea>
+              <span class="field__error"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-exam">Physical Examination Notes <span class="req">*</span></label>
+            <textarea class="textarea" id="f-exam" placeholder="Findings from the physical examination"></textarea>
+            <span class="field__error"></span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-plan">Treatment Plan &amp; Lifestyle Guidance <span class="req">*</span></label>
+            <textarea class="textarea" id="f-plan" placeholder="Recommended treatment, follow-up and lifestyle advice"></textarea>
+            <span class="field__error"></span>
+          </div>
+
+          <div class="attach">
+            <p class="field__label">Attach Laboratory Results, X-Ray Imaging &amp; Clinical Documents</p>
+            <div class="attach__grid">
+              <button type="button" class="attach-btn" data-attach="lab"><strong>+ Upload Lab Result</strong><small>CBC, Lipid Panel, Troponin</small></button>
+              <button type="button" class="attach-btn" data-attach="xray"><strong>+ Upload X-Ray Image</strong><small>DICOM / High-Res PNG</small></button>
+              <button type="button" class="attach-btn" data-attach="doc"><strong>+ Upload Medical Doc</strong><small>Referral or Report PDF</small></button>
+            </div>
+            <input type="file" id="file-lab" accept=".pdf,.jpg,.jpeg,.png" multiple hidden>
+            <input type="file" id="file-xray" accept=".dcm,.png,.jpg,.jpeg" multiple hidden>
+            <input type="file" id="file-doc" accept=".pdf" multiple hidden>
+            <div class="file-list" id="fileList"></div>
+          </div>
+
+          <div class="form-foot">
+            <button type="submit" class="btn btn--primary btn--lg">Save Medical Record &amp; Proceed to Prescription &rarr;</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===================== Step 2: Prescription ===================== -->
+      <section class="studio-grid studio-grid--rx step-view" data-step="2" hidden>
+
+        <div class="card form-card">
+          <div class="form-card__head">
+            <div>
+              <h2>Electronic Prescription Editor</h2>
+              <p class="form-card__sub">Add one or more medications with exact dosage, repetition frequency, and duration.</p>
+            </div>
+            <button type="button" class="btn btn--outline btn--sm add-med" id="addMed">+ Add Medication</button>
+          </div>
+
+          <div class="conflict-banner" id="conflictBanner" role="alert" hidden></div>
+
+          <div class="med-list" id="medList"></div>
+
+          <div class="form-foot form-foot--split">
+            <button type="button" class="btn btn--outline" data-go="1">&larr; Back to Examination</button>
+            <div class="form-foot__right">
+              <button type="button" class="btn btn--outline" id="saveDraft">Save Draft</button>
+              <button type="button" class="btn btn--primary" id="publishBtn">Publish &amp; Send Prescription to Patient</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="rx card" id="rxPreview" aria-label="Prescription live preview"></aside>
+      </section>
+    </div>
+  </div>
+
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle"></dialog>
+
+  <script src="../js/validation.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+    <script src="../js/studio.js"></script>
+</body>
+</html>

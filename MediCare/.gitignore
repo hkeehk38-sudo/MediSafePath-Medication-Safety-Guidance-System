@@ -1,0 +1,16 @@
+# Build output and IDE files
+**/bin/
+**/obj/
+.vs/
+.vscode/*.log
+**/App_Data/
+**/uploads/
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+*.user
+*.suo
+*.cache
+TestResults/
+coverage/

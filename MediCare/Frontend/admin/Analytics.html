@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics &amp; Reports | MediCare Admin</title>
+
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/portal.css" />
+    <link rel="stylesheet" href="../css/patient-theme.css">
+    <link rel="stylesheet" href="../css/admin-theme.css">
+  </head>
+  <body class="pt-theme pt-inner ad-theme">
+    <div class="app">
+      <!-- ===== Sidebar ===== -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">+</div>
+          <div>
+            <div class="brand-name">MediCare Admin</div>
+            <div class="brand-sub">Operations Console</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a class="nav-link active" href="Analytics.html"
+            >Analytics &amp; Reports</a
+          >
+          <a class="nav-link" href="Doctor.html"
+            >Doctor Management <span class="nav-badge is-amber">2</span></a
+          >
+          <a class="nav-link" href="Patient.html">Patient Management</a>
+          <a class="nav-link" href="Specialty.html">Specialty Management</a>
+          <a class="nav-link" href="All-Appointments.html">All Appointments</a>
+          <a class="nav-link" href="Clinic-Settings.html">Clinic Settings</a>
+                  <a class="nav-link" href="Operations.html">System Operations</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a class="btn btn-block" href="../login.html" data-signout>Exit Admin Console</a>
+        </div>
+      </aside>
+
+      <!-- ===== Main content ===== -->
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">
+              Executive Analytics &amp; Clinical Reports
+            </h1>
+            <p class="page-sub">
+              MediCare Clinic Network • Real-time performance, revenue &amp;
+              medical staffing oversight
+            </p>
+          </div>
+          <div class="header-actions">
+            <button class="btn" type="button" data-export="pdf">
+              Export PDF
+            </button>
+            <button class="btn btn-primary" type="button" data-export="excel">
+              Export Excel
+            </button>
+          </div>
+        </header>
+
+        <!-- KPI cards -->
+        <section class="stats">
+          <div class="card stat">
+            <div class="stat-label">Total Appointments (YTD)</div>
+            <div class="stat-value">—</div>
+            <div class="stat-note">Loading live report data…</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-label">Expected Clinical Revenue</div>
+            <div class="stat-value is-blue">—</div>
+            <div class="stat-note">Expected revenue from completed visits</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-label">Completion Rate</div>
+            <div class="stat-value">—</div>
+            <div class="stat-note">Calculated from actual appointment statuses</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-label">Active Medical Staff</div>
+            <div class="stat-value">—</div>
+            <div class="stat-note">Approved and pending doctor counts</div>
+          </div>
+        </section>
+
+        <!-- Charts row 1 -->
+        <section class="charts-top">
+          <div class="card">
+            <div class="card-body">
+              <h2 class="card-title">
+                Monthly Appointments &amp; Revenue Performance
+              </h2>
+              <p class="card-sub">
+                Completed vs. Scheduled consultation volume across clinical
+                departments
+              </p>
+              <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h2 class="card-title">Most Requested Specialties</h2>
+              <p class="card-sub">Share of patient bookings by department</p>
+              <div class="chart-wrap">
+                <canvas id="specialtyChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts row 2 -->
+        <section class="charts-bottom">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                Most Popular Doctors (Consultation Volume &amp; Revenue)
+              </h2>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Physician</th>
+                    <th>City</th>
+                    <th>Visits</th>
+                    <th class="num-right">Generated Revenue</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="4" class="cell-muted">Loading report data…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h2 class="card-title">Appointment Status Statistics</h2>
+              <p class="card-sub">
+                Distribution across all outpatient bookings
+              </p>
+              <div class="chart-wrap chart-short">
+                <canvas id="statusChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Patient demographics and registration trends -->
+        <section class="charts-top" style="margin-top:20px">
+          <div class="card">
+            <div class="card-body">
+              <h2 class="card-title">Patient Age Distribution</h2>
+              <p class="card-sub">Registered patients grouped by age band</p>
+              <div class="chart-wrap"><canvas id="patientAgeChart"></canvas></div>
+              <p class="cell-muted" id="patientsWithoutBirthDate" style="margin-top:10px"></p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h2 class="card-title">Patient Registration Trends</h2>
+              <p class="card-sub">New patient registrations over the last 12 months</p>
+              <div class="chart-wrap"><canvas id="patientRegistrationChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Chart.js (needs internet on first load) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/portal.js"></script>
+  </body>
+</html>

@@ -1,0 +1,291 @@
+﻿MEDICARE INTEGRATION AUDIT – 10 DEC 2026
+========================================
+
+Changes made in this pass
+-------------------------
+1. Admin > Doctor Management now loads real pending/approved doctor data from the API.
+2. Added certificate inspection using GET /api/admin/doctors/{doctorProfileId}/certificates.
+3. Added authenticated certificate download using GET /api/doctor-certificates/{certificateId}/download.
+4. Added approve/reject certificate actions using the admin certificate endpoints.
+5. Added doctor suspension action using POST /api/admin/doctors/{doctorProfileId}/suspend.
+6. Doctor dashboard now has a Professional Profile section connected to GET/PUT /api/doctors/me/profile,
+   including active specializations from GET /api/specializations.
+7. Fixed duplicate Status table cell in the doctor appointment queue.
+8. Added a shared notification center for authenticated roles: notifications list, unread count, mark one/all read, and email/SMS/in-app preferences with explicit SMS consent.
+9. Updated FINAL-INTEGRATION-CHECK.ps1 to include notifications, doctor certificates, admin accounts,
+   admin email status, and audit log read checks.
+
+Static checks completed
+-----------------------
+- All Frontend/js/*.js files pass Node.js syntax checking.
+- All local script, stylesheet, image, and navigation references in the HTML pages resolve.
+- The project contains 24 HTML pages; no missing local references were found.
+
+Important limitations
+---------------------
+- This environment cannot run the ASP.NET Core API or connect to the user's SQL Server instance.
+- Therefore, database-backed endpoint behavior and authenticated role workflows have NOT been fully runtime-tested here.
+- Some backend endpoints are operational/system endpoints (download, notification preferences, audit logs, etc.)
+  and still need dedicated user-facing UI if they are required by the project scope.
+- Run FINAL-INTEGRATION-CHECK.ps1 only after starting the API. It asks for Patient, Doctor, and Admin
+  login credentials at the end; it does not store the passwords and performs read-only checks.
+
+Known integration flows already present in the frontend
+--------------------------------------------------------
+Patient: registration/login, doctor/specialty directory, availability lookup, appointment booking/cancel,
+profile, allergies, medical history summary, medical records list, prescriptions list.
+Doctor: login, appointment queue/calendar, confirm/reject, patient summary/history, schedule, leave,
+medical record + attachments, prescription publishing, visit completion, professional profile update.
+Admin: analytics/reports, doctor approval/rejection/suspension, doctor certificate review/download,
+patient activation/deactivation, specialization management, appointment list, clinic settings.
+
+Additional integration pass – System Operations
+------------------------------------------------
+10. Added Admin > System Operations page and linked it from all admin sidebars.
+11. Connected failed email queue metrics and retry action to
+    GET /api/admin/notifications/email-status and POST /api/admin/notifications/email/{id}/retry.
+12. Connected administrator listing, invitation creation, activation and deactivation to
+    /api/admin/admins endpoints. The UI does not collect or store admin passwords; the backend
+    invitation flow remains responsible for account setup.
+13. Connected the paged security audit log with entity-type filtering to GET /api/audit-logs.
+
+Latest static checks
+--------------------
+- All Frontend/js/*.js files pass Node.js syntax checking, including admin-operations.js.
+- 25 HTML pages scanned; all local script, stylesheet, image and navigation references resolve.
+- These are static checks only; the newly connected protected admin endpoints still require
+  a live Admin session and database-backed runtime verification.
+
+Additional integration pass (2026-12-10):
+- Patient appointment management now includes an actual reschedule flow: asks for a target date, retrieves the selected doctor's live available slots, lets the patient choose a slot, then calls POST /api/appointments/{appointmentId}/reschedule with StartUtc. Existing cancellation remains connected.
+- Patient Medical Records page now retrieves patient medical documents from GET /api/medical-documents/patients/{patientProfileId} and downloads them through the authenticated GET /api/medical-documents/{documentId}/download endpoint.
+- Doctor appointment queue now exposes Mark No-show for confirmed appointments whose start time has passed, calls POST /api/appointments/{appointmentId}/no-show, and refreshes the queue. Backend remains authoritative for status validation.
+- Static validation is rerun after these changes; these are source-level integrations, not runtime confirmation against the user's local SQL Server/API.
+
+Additional integration pass (continued – 2026-12-10):
+- Doctor dashboard now has a My Certificates section connected to GET /api/doctor-certificates/my,
+  POST /api/doctor-certificates (multipart upload), GET /api/doctor-certificates/{id}/download,
+  and DELETE /api/doctor-certificates/{id}. The UI validates the 12 MB upload limit and only offers
+  deletion for Pending/Rejected items; the API remains authoritative and blocks deletion of approved files.
+- Admin Doctor Management now exposes Edit Profile for approved doctors. It loads the profile and
+  active specializations from the admin APIs, then saves FullName, PhoneNumber, LicenseNumber, City,
+  Bio, ConsultationFee and SpecializationIds through PUT /api/admin/doctors/{id}/profile.
+- These additions passed Node.js syntax checks and the HTML local-reference scan (25 pages, zero missing refs).
+- They are source-level integrations only; they have not been executed against the user's live API/database.
+
+
+Additional integration pass (continued – 2026-12-10):
+- Patient Allergy Management now supports editing an existing allergy's reaction and notes through
+  PUT /api/patients/me/allergies/{allergyId}, while preserving the allergen name and active state.
+- Admin Specialty Management now loads active and inactive specialties, supports editing name/description,
+  activate/deactivate lifecycle actions, and retains permanent delete with a confirmation prompt through
+  the matching /api/admin/specializations endpoints.
+- Admin All Appointments now exposes a cancellation action for Pending/Confirmed appointments and sends
+  the administrator reason to POST /api/appointments/{appointmentId}/cancel/admin. Terminal statuses
+  remain read-only in the UI; the API remains authoritative for business rules.
+- These are frontend-to-endpoint source integrations; runtime behavior against the user's SQL Server
+  and API is not verified in this environment.
+
+
+Additional integration pass (continued – prescription lifecycle):
+- Added a Doctor > Prescription Management section connected to GET /api/prescriptions/doctor.
+- Doctors can cancel an active prescription with a required reason through POST /api/prescriptions/{id}/cancel.
+- Doctors can create a replacement/version of an active prescription through POST /api/prescriptions/{id}/supersede. The UI validates the medication-item JSON structure and required fields before sending.
+- The prescription list refreshes after successful changes; only Active prescriptions expose lifecycle actions. The API remains authoritative for authorization and status rules.
+- Source-level integration only; protected endpoints still require runtime verification against the user's API/database.
+
+
+Additional integration pass (continued – account security):
+- Added a shared Account Security panel to authenticated pages for Patient, Doctor and Admin sessions.
+- Connected password change to POST /api/auth/change-password using the backend's exact request fields: CurrentPassword, NewPassword and ConfirmNewPassword (JSON camelCase).
+- Added client-side checks for the backend's 10-character minimum, matching confirmation, and disallowing the current password as the new password. Backend remains authoritative for password policy and current-password validation.
+- Kept the security panel mutually exclusive with the notification panel to avoid overlapping popovers.
+- Source-level integration only; password change has not been executed against the user's live API/database.
+
+Additional integration pass (continued – patient documents and demographic reporting):
+- Patient Medical Attachments now expose Delete alongside Download. The action calls DELETE /api/medical-documents/{documentId}; the backend authorizes deletion only for the owning patient or the doctor who uploaded the file, and the patient UI is limited to the signed-in patient's own document list. The UI confirms before deletion and removes the row only after a successful API response.
+- Admin Analytics now consumes GET /api/admin/reports/patients/trends and displays patient age-band distribution, patients missing date-of-birth data, and monthly registration counts for the trailing 12 months.
+- These changes are source-level integrations. The API/database workflows have not been runtime-tested in this environment.
+
+Additional integration pass (continued – patient document upload and clinic settings):
+- Patient Medical Records now allow the signed-in patient to upload their own medical attachments through multipart POST /api/medical-documents, passing PatientProfileId and File exactly as expected by UploadMedicalDocumentForm. The UI enforces the backend's accepted PDF/JPEG/PNG MIME types and 10 MB limit, refreshes the document list after success, and retains authenticated download/delete actions.
+- Reworked Admin > Clinic Settings to expose only the settings actually supported by ClinicSettingsDto and UpdateClinicSettingsRequest: TimeZoneId, DefaultSlotMinutes, CancelCutoffHours, ReminderLeadHours and MinimumBookingLeadHours. Removed misleading disabled fields (clinic name, support phone and conflict policy) that the backend does not persist. GET and PUT now populate/send the exact supported fields.
+- All JavaScript files pass Node.js syntax checking. All 25 HTML pages pass the local-reference scan with zero missing references.
+- Source-level integration only. File upload, clinic settings persistence, and protected role workflows still require the team's final runtime tests against the local API and SQL Server.
+
+Additional integration pass — 2026-12-10
+- Admin Patient Management now calls GET /api/admin/patients/{patientProfileId} from View Profile and displays the actual AdminPatientDto fields: email, phone, email confirmation, active state, registration date, total appointments, and upcoming active appointments.
+- Patient directory search now also matches the complete patient profile GUID (in addition to name/email).
+- Replaced the misleading Recorded Allergies table heading with Account Status; the admin patient-list/detail DTO does not expose allergies, so the UI no longer implies that it does.
+- Verified AdminPatientDto against Backend/MediCare.Services/AdminManagement/AdminManagementDtos.cs and route/authorization against AdminPatientsController.cs.
+- Static checks after this pass: node --check passed for all 14 frontend JavaScript files; 25 HTML pages checked with zero missing local references.
+- Runtime/API/database testing remains pending in the team's environment; static checks do not establish successful live requests.
+
+Additional integration pass — 2026-12-10 (patient medical record details):
+- Patient Medical Records now expose a View Full Record action for each summary returned by GET /api/medical-records/my.
+- The action loads GET /api/medical-records/{recordId} and renders the backend MedicalRecordDetailsDto fields: symptoms, diagnosis, treatment notes, attached prescriptions, attached documents, and revision history (including editor and revision date).
+- Documents attached to a record can be downloaded through the existing authenticated GET /api/medical-documents/{documentId}/download endpoint.
+- Verified the field names and endpoint route against MedicalRecordsController, MedicalRecordDetailsDto, PrescriptionDto, MedicalDocumentDto, and MedicalDocumentsController.
+- This is source-level integration; the protected endpoint and actual document downloads still require the team's final runtime test against the local API/database.
+
+Additional integration pass — 2026-12-10 (patient appointment DTO alignment):
+- Corrected the Patient > My Appointments table to use only fields actually returned by AppointmentSummaryDto.
+- Replaced the non-existent specialty and clinic-location displays with the appointment Reason and FeeSnapshot fields; updated the table headings to match.
+- Added explicit visual handling for Rejected, Rescheduled and NoShow statuses using the existing terminal-status badge style, rather than displaying them as Pending.
+- Verified AppointmentSummaryDto, AppointmentQueriesController and the patient search route. This is source-level verification; runtime values still require the team's final API/database test.
+
+Additional integration pass — 2026-12-10 (public directory and homepage metrics):
+- Removed hard-coded sample doctors and sample specialties from the public homepage fallback. When the API is unavailable or returns an authorization/server error, the page now shows an explicit live-data-unavailable message instead of presenting fictional clinicians as real clinic staff.
+- Homepage directory metrics now use the live GET /api/doctors totalCount and GET /api/specializations list length. Removed the unsupported hard-coded patient-satisfaction percentage and unverified doctor/specialty totals.
+- Verified the public directory route and its query/response contract against DoctorsController, DoctorSearchRequest, DoctorDirectoryPageDto, DoctorCardDto and SpecializationsController.
+- Source-level change only; live anonymous access and returned directory data still require runtime confirmation against the team's API environment.
+
+
+2026-12-10 — Admin reporting and appointment ledger audit
+- Removed seeded/sample appointment rows from Admin All Appointments; the table now starts in a loading state and displays only API results.
+- Replaced the fixed first-100 appointment fetch with server-side paging (25 rows/page) using the backend PagedResult contract (Items, Page, PageSize, TotalCount).
+- Added server-side appointment status filtering for every backend enum state: Pending, Confirmed, Rejected, Cancelled, Rescheduled, Completed, and NoShow.
+- Displayed actual FeeSnapshot and PatientPhone fields from AdminAppointmentDto; changed the doctor sublabel to city because the DTO provides DoctorCity, not specialty.
+- Added previous/next paging controls and clear loading/error/empty states. Admin cancellation still uses the existing authorized /api/appointments/{id}/cancel/admin endpoint and now requires a non-empty reason.
+- Removed hard-coded demo KPI values and sample top-doctor rows from Admin Analytics. Report values now start empty/loading and are populated by reporting APIs only.
+- Corrected the top-doctor table label from Specialty to City to match TopDoctorDto.City, removed unsupported dollar symbols, and aligned monthly chart series by the Month field instead of assuming response array order.
+- Verified source contracts against AdminAppointmentDto, PagedResult<T>, AppointmentStatus, AdminReportsController, and ReportDtos.
+- Static validation performed after edits; live API/SQL Server execution is not available in this environment.
+
+Additional integration pass — 2026-12-10 (patient overview and removal of seeded UI data):
+- Rebuilt Patient Overview summary cards and upcoming-appointment list from the authenticated
+  patient appointment search, prescription list, and allergy endpoints. Counts and alerts now
+  reflect API responses; unavailable endpoints show explicit unavailable states rather than
+  invented clinical data.
+- Replaced hard-coded patient identity placeholders across patient pages with the signed-in
+  patient's profile values, including a short display form of the actual PatientProfileId and
+  age calculated from DateOfBirth. Removed unsupported blood type and clinic-location claims.
+- Removed fabricated appointment rows, sample medical-record entries, and sample prescription
+  cards from patient pages. Prescription UI no longer claims that a PDF download exists because
+  the current backend exposes prescription data but no prescription-PDF endpoint.
+- Removed seeded administrator patient/doctor rows and left loading states until API results
+  populate the tables. Corrected Admin Doctor table heading from Experience to City to match the
+  actual fields rendered from the admin doctor DTO.
+- Removed USD symbols from fee displays where the API returns only decimal amounts and does not
+  provide a currency code; the UI now shows the amount without asserting an unsupported currency.
+- Verified PatientProfileDto, AppointmentSummaryDto, AppointmentListFilter, PrescriptionDto,
+  patient allergy route, and the matching controller routes before wiring the overview widgets.
+- Static source validation only; live API/SQL Server behavior remains for the team's final run.
+
+
+Additional integration pass — Doctor Exam Studio completion/recovery flow (2026-12-10):
+- Fixed a lifecycle mismatch: MedicalRecordService.CreateAsync atomically changes a Confirmed appointment to Completed, so the Studio no longer blindly calls the completion endpoint a second time after issuing a prescription.
+- The Studio now retains the returned MedicalRecordDetailsDto and updates its local appointment state after record creation.
+- A Completed appointment with an existing medical record but no prescription can be reopened in the Studio, allowing the doctor to retry prescription creation if the previous prescription request failed after the record was saved.
+- Completed appointments without an accessible medical record, and records that already contain a prescription, are blocked with explicit messages. This prevents accidental duplicate prescriptions; the backend independently rejects any second prescription for the same record and directs the doctor to supersede the existing prescription.
+- Verified the lifecycle against MedicalRecordService.CreateAsync, MedicalRecordDetailsDto, PrescriptionService.CreateAsync, and AppointmentService.CompleteAsync. Source-level change only; the workflow still requires the team's runtime verification against the local API/database.
+
+Additional integration pass — Doctor certificate upload validation (2026-12-10):
+- Corrected a frontend/backend size mismatch: the doctor certificate UI previously advertised and allowed 12 MB, while DoctorCertificateService enforces a strict 10 MB file limit. The form label and client-side limit now match the backend's 10 MB maximum.
+- Added an early client-side MIME check for the exact backend allow-list (application/pdf, image/jpeg, image/png). Backend content-type and magic-byte validation remains authoritative.
+- Verified the constraints against DoctorCertificateService.ValidateFileInputAsync and DoctorCertificatesController.UploadDoctorCertificateForm. Source-level validation only; upload still needs runtime verification.
+
+Additional integration pass – Patient Medical History round-trip (2026-12-10)
+----------------------------------------------------------------------------
+- Fixed the Patient Medical History editor so it parses the structured
+  MedicalHistorySummary format (Conditions, Medications, Surgeries, Notes,
+  Other) back into the corresponding form fields when the page is reopened.
+- Previously, the entire saved summary was loaded into Conditions, then saved
+  again as a nested Conditions block. The updated parser prevents that repeated
+  nesting and preserves legacy unstructured history by placing it in Conditions.
+- The update continues to use the existing GET/PUT /api/patients/me contract;
+  no unsupported backend fields or new endpoints were introduced.
+- Re-ran source checks: all 14 JavaScript files pass Node.js --check; all 25
+  HTML pages have zero missing local references and zero duplicate IDs; the
+  existing ZIP archive passed integrity validation before rebuild.
+- Runtime persistence still requires the final team's test against the local
+  API and SQL Server.
+
+
+2026-12-10 — Doctor working-hours mixed-schedule safety fix
+- Audited DoctorScheduleController and SaveDoctorScheduleRequest against doctor.js. The API accepts one availability range per weekday; the UI intentionally groups weekdays into shared controls.
+- Fixed renderHours() so a group with different existing weekday ranges (or only some weekdays active) is not misleadingly rendered using the first active day. Mixed groups now show a clear warning and blank time inputs, requiring an explicit shared range before save.
+- This prevents a doctor from unknowingly overwriting distinct weekday schedules just by opening and saving the page.
+- Static verification only; no live API/database schedule mutation was run in this environment.
+
+2026-12-10 — Doctor schedule editor made weekday-specific
+- Replaced grouped weekday controls (Mon–Wed / Thu–Fri) with individual controls for all seven weekdays. The backend stores one availability entry per DayOfWeek, so the grouped editor could overwrite different existing hours with one shared range.
+- Save now submits the selected weekday's own range and preserves its existing BreakStart/BreakEnd values because the current screen has no break-time editor.
+- Re-fetches and re-renders the saved schedule after PUT /api/doctors/me/schedule succeeds.
+- Verified request shape against SaveDoctorScheduleRequest and DoctorScheduleService.SaveScheduleAsync, which replaces the full availability collection.
+- Static verification only; no schedule was written to the user's database.
+
+2026-12-10 — Doctor leave form date defaults
+- Removed fixed December 2026 dates from the Doctor Dashboard leave form.
+- Start date now initializes to the current local date; end date defaults to four days later. Both fields receive appropriate minimum dates, and changing the start date advances the end-date minimum and corrects an earlier end date.
+- This prevents the leave form from becoming pre-populated with stale dates as the calendar moves forward.
+- Static source validation only; UTC conversion and time-off creation still require runtime verification against the API.
+
+2026-12-10 — Hardened public doctor availability lookup
+- Available-slot lookup now uses the same public doctor eligibility query as the directory, so an inactive user account cannot still expose bookable slots through a direct availability URL.
+- Requests for dates earlier than the clinic-local current date now return an empty slot list, including when MinimumBookingLeadHours is configured as zero. The comparison uses the configured clinic time zone rather than the browser or server local zone.
+- Reviewed time-off response mapping: CreateDoctorTimeOffResultDto.AffectedAppointments serializes as affectedAppointments, matching the Doctor Dashboard consumer; no DTO rename was necessary.
+- Reviewed active appointment overlap detection: Pending and Confirmed appointments are returned to the doctor for follow-up, and those same statuses block availability. Time-off creation intentionally does not silently cancel patient appointments.
+
+
+2026-12-10 — Enforced active doctor account on booking and rescheduling
+- Found that BookAsync and RescheduleByPatientAsync checked doctor approval and public listing but did not check the owning ApplicationUser.IsActive flag. This allowed direct API requests to attempt booking with an inactive doctor account even though public availability lookup excluded that doctor.
+- Updated DoctorRepository.GetByIdAsync to include the owning User and added the active-account condition to both booking and patient rescheduling eligibility checks.
+- This aligns write operations with the public doctor visibility rule and prevents inactive accounts from receiving new or moved appointments.
+- Static source validation only; no live API or SQL Server booking was executed.
+
+
+2026-12-10 — Appointment confirmation validation cleanup
+- Removed a duplicated identical past-appointment guard in AppointmentService. The single guard still rejects confirming appointments whose StartUtc is not in the future.
+- Reviewed patient/doctor appointment search routes against frontend calls: /api/appointments/my/search and /api/appointments/doctor/search are implemented by AppointmentQueriesController; no route mismatch found in those calls.
+- Reviewed booking, cancellation, and rescheduling overlap filters: Pending and Confirmed are treated as active reservations; terminal statuses are excluded from overlap checks.
+
+
+2026-12-10 — Availability handling for daylight-saving transitions
+- Reviewed clinic-local slot conversion in DoctorScheduleService.GetAvailableSlotsAsync. The code already skipped invalid local times during spring-forward transitions, but did not guard ambiguous local times during fall-back transitions; ConvertTimeToUtc can throw for an ambiguous local time and fail the complete availability request.
+- Availability generation now skips a candidate when either its start or end is invalid or ambiguous in the clinic time zone. This avoids returning a non-unique local slot and prevents a DST edge case from turning the whole endpoint into a server error.
+- Verified the change against the existing clinic time-zone conversion path and kept the API response contract unchanged. Source-level review only; no live API, database, or DST integration test was run in this environment.
+
+2026-12-10 — Connected doctor-initiated appointment cancellation UI
+- The backend already exposed POST /api/appointments/{appointmentId}/cancel/doctor with StaffCancelAppointmentRequest and required a reason of 3–300 characters, but the Doctor Dashboard did not expose this operation.
+- Added Cancel actions for the doctor's active Pending and Confirmed appointments in both the appointment queue and pending-request list.
+- Added a confirmation modal with a required cancellation reason, client-side minimum-length validation, and the exact backend request body { reason }.
+- On successful 204 response, the appointment is marked Cancelled in local state, removed from active queues, and the UI confirms that the patient was notified. On API failure, the modal remains available and displays the API error.
+- Matched the exact route, authorization policy, DTO validation, notification, and audit behavior against AppointmentsController, StaffCancelAppointmentRequest, and AppointmentService.CancelByDoctorAsync.
+- Static source validation only; no live cancellation was sent to the user's API or database.
+
+
+2026-12-10 — Admin appointment cancellation validation aligned
+- Reviewed Admin Appointments UI against StaffCancelAppointmentRequest and CancelByAdminAsync. The backend requires a 3–300 character reason, while the admin UI previously rejected only an empty string and could submit a 1–2 character reason that the API would reject.
+- Added matching client-side minimum and maximum length validation and sends the normalized reason value. The backend remains authoritative and unchanged.
+- Static source validation only; no admin cancellation was executed against the local API or SQL Server.
+
+2026-12-10 — Patient cancellation reason captured in My Appointments
+- Replaced the hard-coded "Cancelled by patient" request reason with an optional patient-entered reason in the My Appointments flow.
+- The UI trims whitespace, enforces the backend DTO's 300-character maximum, supports an empty reason as null, and asks for explicit confirmation before posting.
+- Matched the request body to CancelAppointmentRequest.Reason and confirmed CancelByPatientAsync persists a non-empty reason as the appointment decision reason.
+- Static source validation only; no live cancellation was submitted to the API or database.
+
+
+2026-12-10 — Patient appointment reschedule UI validation hardening
+-------------------------------------------------------------------
+- My Appointments rows now retain the current appointment start timestamp for reschedule handling.
+- Reschedule date input now rejects impossible calendar dates (for example, February 31), not just malformed strings.
+- Available slots are validated, sorted chronologically, and the current appointment's exact slot is excluded.
+- Numeric slot selection now requires a complete integer instead of accepting partial input such as "2abc".
+- Selected slot timestamps are normalized to ISO UTC before POST /api/appointments/{id}/reschedule, matching RescheduleAppointmentRequest.StartUtc.
+- Static validation only; no live API or SQL Server transaction was executed.
+
+
+2026-12-10 — Reschedule concurrency state refresh
+- Added IAppointmentRepository.ReloadAsync and its EF Core implementation to refresh a tracked appointment from the database.
+- Patient rescheduling now reloads the original appointment inside the transaction after acquiring the per-doctor application lock, then rechecks existence and active status before applying the reschedule.
+- This closes a stale tracked-entity window where a concurrent cancellation or reschedule could otherwise leave the operation validating an outdated appointment status.
+- Source-level change only; database concurrency behavior has not been exercised against the user's SQL Server instance.
+
+2026-12-10 — Appointment state-transition lock consistency
+- Extended the per-doctor SQL application-lock protocol to appointment confirmation, rejection, patient cancellation, doctor/admin cancellation, completion, and no-show transitions.
+- Each transition now reloads its tracked appointment after acquiring the doctor lock and revalidates ownership/status before changing state. This serializes these state changes with booking and rescheduling, which already use the same per-doctor lock.
+- This is a source-level concurrency hardening change. It has not been exercised against a live SQL Server instance in this environment; run the team's integration/concurrency tests before release.
+- Medical-record creation now participates in the same doctor lock and reloads/revalidates the appointment inside its transaction before persisting the record or marking the appointment completed. This prevents a stale pre-transaction appointment read from overriding a concurrent cancellation/no-show transition.
+- Corrected the public homepage directory's stale authentication comment and removed its misleading 401-specific sign-in message; the directory endpoint is explicitly AllowAnonymous in the API controller.

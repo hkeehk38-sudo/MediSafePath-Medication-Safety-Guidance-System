@@ -1,0 +1,226 @@
+/* ==========================================================
+   MediCare — Doctor workspace (calendar, requests, hours, leave)
+   ========================================================== */
+
+/* ---------- Weekly calendar ---------- */
+.week {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(230px, 1fr);
+  gap: var(--space-3);
+  padding: 0 var(--space-5) var(--space-5);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 190px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  scroll-snap-align: start;
+  transition: transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
+}
+
+.day:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+.day header {
+  padding-bottom: var(--space-2);
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.day--active { border-color: var(--primary); background: #f5faff; }
+.day--active header { color: var(--primary); }
+
+.day__empty {
+  margin: auto;
+  padding: var(--space-3);
+  text-align: center;
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.chip {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  animation: fade-up 0.4s var(--ease) both;
+}
+
+.chip strong { display: block; font-size: var(--fs-sm); }
+
+.chip--confirmed { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+.chip--pending { background: var(--amber-bg); border-color: var(--amber-border); color: #b45309; }
+.chip--completed { background: #e8f2fc; border-color: var(--sky); color: var(--primary); }
+.chip--today { background: var(--white); border-color: var(--primary); color: var(--primary); }
+.chip--today strong { color: var(--navy); }
+
+/* ---------- Pending requests ---------- */
+.panel__head--stack { border-bottom: 1px solid var(--border); }
+
+.request {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--t-fast);
+}
+
+.request:last-child { border-bottom: 0; }
+.request:hover { background: var(--surface-soft); }
+
+.request h3 { font-size: var(--fs-lg); }
+.request h3 small { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 400; color: var(--text-muted); }
+.request p { margin-top: 2px; font-size: var(--fs-sm); color: var(--navy); }
+.request p .slot { font-weight: 600; color: var(--primary); }
+.request p .allergy { font-weight: 600; color: var(--amber-text); }
+
+.request .actions { justify-content: flex-start; }
+
+/* ---------- Hours & leave ---------- */
+.hours-grid { display: grid; gap: var(--space-4); align-items: start; }
+
+.panel--pad { padding: var(--space-5); }
+.panel--pad h2 { font-size: var(--fs-lg); }
+.panel__sub { margin-block: var(--space-1) var(--space-4); font-size: var(--fs-sm); }
+
+.hours-list { display: grid; gap: var(--space-3); }
+
+.hours-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: opacity var(--t-base), border-color var(--t-base), box-shadow var(--t-base);
+}
+
+.hours-row.is-off { background: var(--white); opacity: 0.7; }
+.hours-row.has-error { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.1); }
+
+.hours-row .check { font-weight: 600; color: var(--navy); font-size: var(--fs-base); }
+
+.time-range { display: flex; align-items: center; gap: var(--space-2); }
+.time-range span { font-size: var(--fs-sm); color: var(--text-muted); }
+.time-range .input { padding: 0.55rem 0.7rem; background: var(--white); }
+.time-range .input:disabled { cursor: not-allowed; background: var(--surface-soft); }
+
+.hours-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.slot-field { min-width: 160px; }
+
+.leave-form { display: grid; gap: var(--space-3); }
+.leave-dates { display: grid; gap: var(--space-3); }
+
+.leave-list { display: grid; gap: var(--space-3); margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+
+.leave-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  animation: fade-up 0.4s var(--ease) both;
+}
+
+.leave-item strong { display: block; font-size: var(--fs-sm); color: var(--navy); }
+.leave-item small { font-size: var(--fs-sm); color: var(--text-muted); }
+.leave-item__side { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; }
+
+.link-danger { font-size: var(--fs-xs); font-weight: 600; color: var(--danger); }
+.link-danger:hover { text-decoration: underline; }
+
+/* ---------- Tablet / Desktop ---------- */
+@media (min-width: 640px) {
+  .request { flex-direction: row; align-items: center; justify-content: space-between; }
+  .request .actions { justify-content: flex-end; }
+  .hours-row { flex-direction: row; align-items: center; justify-content: space-between; }
+  .leave-dates { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1100px) {
+  .week { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); grid-auto-columns: auto; overflow: visible; }
+  .hours-grid { grid-template-columns: 1.5fr 1fr; }
+}
+/* ---------- Specializations checkboxes (profile form) ---------- */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-4);
+}
+.spec-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.spec-option input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--primary); }
+@media (min-width: 640px) { .spec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Read-only specialization chips (doctor profile) */
+.spec-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.spec-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+/* ---------- Professional profile form ---------- */
+.profile-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5) var(--space-4);
+  margin-top: var(--space-5);
+}
+.profile-form .field { gap: 8px; }
+.profile-form__full { grid-column: 1 / -1; }
+.profile-form textarea.input { min-height: 120px; resize: vertical; }
+.profile-form .spec-chips {
+  padding: var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+.profile-form .field__hint { font-size: var(--fs-xs); color: var(--text-muted); }
+.profile-form__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+@media (min-width: 720px) {
+  .profile-form { grid-template-columns: 1fr 1fr; }
+}

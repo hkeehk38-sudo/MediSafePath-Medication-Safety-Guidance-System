@@ -1,0 +1,309 @@
+/* ==========================================================
+   MediCare — Auth Pages (Login + Register)
+   ========================================================== */
+
+.auth-page {
+  min-height: 100vh;
+  padding: var(--space-4);
+  background:
+    radial-gradient(900px 400px at 85% -10%, rgba(185, 221, 245, 0.55), transparent 70%),
+    var(--page-bg);
+}
+
+.auth-shell {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+/* ---------- Top bar ---------- */
+.auth-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+}
+
+.back-link {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color var(--t-fast), transform var(--t-base) var(--ease);
+}
+
+.back-link:hover { color: var(--primary); transform: translateX(-4px); }
+
+.auth-switch {
+  display: inline-flex;
+  padding: 4px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-switch a {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: background var(--t-base) var(--ease), color var(--t-base);
+}
+
+.auth-switch a:hover { color: var(--primary); }
+
+.auth-switch a.is-active {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* ---------- Main card ---------- */
+.auth-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- Dark side panel ---------- */
+.auth-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  color: var(--white);
+  background-image: linear-gradient(160deg, var(--navy), var(--navy-light), #1a3a5c, var(--navy));
+  overflow: hidden;
+}
+
+/* دايرة مضيئة بتتحرك ببطء ورا المحتوى */
+.auth-panel::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  top: -120px;
+  right: -100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(97, 196, 216, 0.35), transparent 70%);
+  animation: float 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.auth-panel > * { position: relative; }
+
+.auth-panel .logo__text { color: var(--white); }
+
+.auth-panel__title {
+  font-size: var(--fs-2xl);
+  color: var(--white);
+}
+
+.auth-panel__text {
+  display: none;               /* مخفي على الموبايل عشان الهيدر يبقى صغير */
+  font-size: var(--fs-sm);
+  color: #c4d2e2;
+  max-width: 38ch;
+}
+
+.auth-panel__label {
+  margin-top: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+
+.demo-list { display: grid; gap: var(--space-2); }
+
+.demo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: left;
+  transition: background var(--t-base), transform var(--t-base) var(--ease);
+}
+
+.demo-item span { color: var(--cyan); white-space: nowrap; }
+.demo-item i { display: inline-block; font-style: normal; transition: transform var(--t-base) var(--ease); }
+
+.demo-item:hover { background: rgba(255, 255, 255, 0.18); transform: translateX(4px); }
+.demo-item:hover i { transform: translateX(5px); }
+
+/* ---------- Form side ---------- */
+.auth-body { padding: var(--space-5); }
+
+.auth-body__title { font-size: var(--fs-2xl); }
+
+.auth-body__sub {
+  margin-top: var(--space-1);
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-sm);
+}
+
+/* Role tabs */
+.role-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.role-tab {
+  padding: 0.8rem 0.25rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all var(--t-base) var(--ease);
+}
+
+.role-tab:hover { border-color: var(--sky); transform: translateY(-2px); }
+
+.role-tab.is-active {
+  background: var(--bg);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.12);
+}
+
+.auth-form { display: grid; gap: var(--space-4); }
+
+.form-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.role-note { font-size: var(--fs-sm); color: var(--primary); font-weight: 500; }
+.role-note strong { font-weight: 700; }
+
+/* لما الرول يتغير الحقول تعمل fade سريع */
+.auth-form.is-switching .field { animation: fade-in 0.4s var(--ease); }
+
+/* Success state على زرار الـ submit */
+.btn.is-success { background: var(--success); }
+
+
+
+/* ---------- Tablet & Desktop ---------- */
+@media (min-width: 768px) {
+  .auth-page { padding: var(--space-5); }
+  .auth-panel__text { display: block; }
+  .auth-panel,
+  .auth-body { padding: var(--space-6); }
+}
+
+@media (min-width: 900px) {
+  .auth-card { grid-template-columns: 0.9fr 1.1fr; }
+  .auth-panel { padding: var(--space-7) var(--space-6); gap: var(--space-5); }
+  .auth-body { padding: var(--space-7) var(--space-6); }
+}
+
+@media (max-width: 380px) {
+  .auth-topbar { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Form alert + hints (مشترك) ---------- */
+.form-alert {
+  padding: 0.75rem 1rem;
+  background: var(--danger-bg);
+  border: 1px solid #f5c2c2;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--danger);
+  animation: fade-up 0.35s var(--ease) both;
+}
+
+.form-alert[hidden] { display: none; }
+.form-alert--ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+.form-alert--info { background: var(--bg); border-color: var(--sky); color: var(--navy); }
+
+.form-alert button,
+.form-alert a { margin-left: 6px; font-weight: 700; text-decoration: underline; color: inherit; }
+
+.field__hint { align-self: flex-end; font-size: var(--fs-xs); font-weight: 600; color: var(--primary); }
+.field__hint:hover { text-decoration: underline; }
+
+/* صفحات الحساب (تأكيد الإيميل / نسيت الباسورد): كارت واحد في النص */
+.account-card { max-width: 480px; margin: var(--space-6) auto; padding: var(--space-6); display: grid; gap: var(--space-4); }
+.account-card h1 { font-size: var(--fs-2xl); }
+.account-card__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--bg); color: var(--primary); font-size: 1.75rem; }
+.account-card__icon--ok { background: var(--success-bg); color: var(--success); }
+.account-card__icon--bad { background: var(--danger-bg); color: var(--danger); }
+.account-card { text-align: center; justify-items: center; }
+.account-card form { width: 100%; text-align: left; }
+.account-card .form-alert { width: 100%; text-align: left; }
+
+/* ---------- رسمة الدكتور المتحركة (صفحة الدخول) ---------- */
+.auth-visual {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  /* الرسمة تلزق في أسفل اللوحة */
+  margin-bottom: calc(-1 * var(--space-5));
+}
+.auth-visual img { display: block; width: 100%; max-width: 340px; height: auto; }
+
+@media (min-width: 768px) {
+  .auth-visual { margin-bottom: calc(-1 * var(--space-6)); }
+}
+
+@media (min-width: 900px) {
+  .auth-visual { margin: 0 calc(-1 * var(--space-5)) calc(-1 * var(--space-7)); }
+  /* الفورم هو اللي بيحدد ارتفاع الكارت، والرسمة بتاخد المساحة المتاحة بس */
+  .auth-visual { position: relative; min-height: 320px; }
+  .auth-visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    object-position: bottom;
+  }
+}
+
+/* ---------- زرار إظهار الباسورد: أيقونة عين واحدة بس ----------
+   الـ [hidden] مش بيخفي عناصر SVG، فبنعتمد على aria-pressed */
+.input-toggle[aria-pressed="false"] .eye-off,
+.input-toggle[aria-pressed="true"] .eye-on { display: none; }
+
+/* يخفي عين متصفح Edge المدمجة عشان متتكررش */
+.input-wrap input::-ms-reveal { display: none; }
+
+/* ---------- حد ثابت وواضح لكارت الحساب (نفس حد كارت التسجيل) ---------- */
+.account-card.account-card--framed,
+.account-card.account-card--framed:hover {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--white), var(--white)) padding-box,
+    linear-gradient(135deg, #6aa6e0 0%, #cfe6f7 35%, #cfe6f7 65%, #6fcadb 100%) border-box;
+  box-shadow: var(--shadow-lg);
+}
+
+.account-card--framed .input { border: 1.5px solid #bdd2e6; }
+.account-card--framed .input:focus { border-color: var(--primary); }
+.account-card--framed .field.has-error .input { border-color: var(--danger); }
+
+/* لما الجافاسكريبت يخفي الفورم (form.hidden) لازم يختفي فعلاً */
+.auth-form[hidden] { display: none; }

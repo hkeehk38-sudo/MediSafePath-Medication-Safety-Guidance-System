@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account | MediCare</title>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-bg" aria-hidden="true">
+      <span class="auth-bg__blob auth-bg__blob--1"></span>
+      <span class="auth-bg__blob auth-bg__blob--2"></span>
+      <span class="auth-bg__blob auth-bg__blob--3"></span>
+      <span class="auth-bg__grid"></span>
+      <svg class="auth-bg__ecg auth-bg__ecg--high" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMid meet" fill="none">
+        <path class="ecg-base" d="M0 80 H90 L98 72 L106 80 H150 L158 92 L170 8 L182 122 L192 80 H230 L246 62 L262 80 H360 H450 L458 72 L466 80 H510 L518 92 L530 8 L542 122 L552 80 H590 L606 62 L622 80 H720 H810 L818 72 L826 80 H870 L878 92 L890 8 L902 122 L912 80 H950 L966 62 L982 80 H1080 H1170 L1178 72 L1186 80 H1230 L1238 92 L1250 8 L1262 122 L1272 80 H1310 L1326 62 L1342 80 H1440" pathLength="1000"/>
+        <path class="ecg-pulse" d="M0 80 H90 L98 72 L106 80 H150 L158 92 L170 8 L182 122 L192 80 H230 L246 62 L262 80 H360 H450 L458 72 L466 80 H510 L518 92 L530 8 L542 122 L552 80 H590 L606 62 L622 80 H720 H810 L818 72 L826 80 H870 L878 92 L890 8 L902 122 L912 80 H950 L966 62 L982 80 H1080 H1170 L1178 72 L1186 80 H1230 L1238 92 L1250 8 L1262 122 L1272 80 H1310 L1326 62 L1342 80 H1440" pathLength="1000"/>
+      </svg>
+      <svg class="auth-bg__ecg auth-bg__ecg--low" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMid meet" fill="none">
+        <path class="ecg-base" d="M0 80 H90 L98 72 L106 80 H150 L158 92 L170 8 L182 122 L192 80 H230 L246 62 L262 80 H360 H450 L458 72 L466 80 H510 L518 92 L530 8 L542 122 L552 80 H590 L606 62 L622 80 H720 H810 L818 72 L826 80 H870 L878 92 L890 8 L902 122 L912 80 H950 L966 62 L982 80 H1080 H1170 L1178 72 L1186 80 H1230 L1238 92 L1250 8 L1262 122 L1272 80 H1310 L1326 62 L1342 80 H1440" pathLength="1000"/>
+        <path class="ecg-pulse" d="M0 80 H90 L98 72 L106 80 H150 L158 92 L170 8 L182 122 L192 80 H230 L246 62 L262 80 H360 H450 L458 72 L466 80 H510 L518 92 L530 8 L542 122 L552 80 H590 L606 62 L622 80 H720 H810 L818 72 L826 80 H870 L878 92 L890 8 L902 122 L912 80 H950 L966 62 L982 80 H1080 H1170 L1178 72 L1186 80 H1230 L1238 92 L1250 8 L1262 122 L1272 80 H1310 L1326 62 L1342 80 H1440" pathLength="1000"/>
+      </svg>
+      <span class="auth-bg__plus" style="--x:6%;--s:22px;--dur:30s;--delay:-4s;--o:0.3;--rot:90deg;--dx:30px"></span>
+      <span class="auth-bg__plus auth-bg__plus--c" style="--x:14%;--s:14px;--dur:24s;--delay:-17s;--o:0.26;--rot:-120deg;--dx:-20px"></span>
+      <span class="auth-bg__plus" style="--x:23%;--s:30px;--dur:38s;--delay:-26s;--o:0.2;--rot:180deg;--dx:40px"></span>
+      <span class="auth-bg__plus auth-bg__plus--c" style="--x:34%;--s:16px;--dur:27s;--delay:-9s;--o:0.24;--rot:-90deg;--dx:-30px"></span>
+      <span class="auth-bg__plus" style="--x:47%;--s:12px;--dur:33s;--delay:-21s;--o:0.22;--rot:120deg;--dx:20px"></span>
+      <span class="auth-bg__plus auth-bg__plus--c" style="--x:58%;--s:26px;--dur:36s;--delay:-13s;--o:0.18;--rot:-180deg;--dx:-40px"></span>
+      <span class="auth-bg__plus" style="--x:69%;--s:18px;--dur:29s;--delay:-2s;--o:0.26;--rot:90deg;--dx:25px"></span>
+      <span class="auth-bg__plus" style="--x:78%;--s:32px;--dur:40s;--delay:-30s;--o:0.18;--rot:-90deg;--dx:-35px"></span>
+      <span class="auth-bg__plus auth-bg__plus--c" style="--x:87%;--s:14px;--dur:25s;--delay:-11s;--o:0.28;--rot:150deg;--dx:20px"></span>
+      <span class="auth-bg__plus" style="--x:94%;--s:24px;--dur:34s;--delay:-19s;--o:0.22;--rot:-150deg;--dx:-25px"></span>
+      <span class="auth-bg__ring" style="--x:10%;--s:40px;--dur:32s;--delay:-8s;--o:0.28;--dx:25px"></span>
+      <span class="auth-bg__ring" style="--x:29%;--s:22px;--dur:26s;--delay:-22s;--o:0.3;--dx:-18px"></span>
+      <span class="auth-bg__ring" style="--x:52%;--s:54px;--dur:41s;--delay:-15s;--o:0.18;--dx:30px"></span>
+      <span class="auth-bg__ring" style="--x:66%;--s:28px;--dur:28s;--delay:-5s;--o:0.26;--dx:-22px"></span>
+      <span class="auth-bg__ring" style="--x:82%;--s:46px;--dur:37s;--delay:-27s;--o:0.2;--dx:20px"></span>
+      <span class="auth-bg__ring" style="--x:97%;--s:20px;--dur:24s;--delay:-12s;--o:0.3;--dx:-15px"></span>
+    </div>
+    <div class="auth-shell">
+
+      <!-- Top bar -->
+      <header class="auth-topbar anim-fade-in">
+        <a href="index.html" class="back-link">&larr; Back to MediCare Home</a>
+        <nav class="auth-switch" aria-label="Authentication">
+          <a href="login.html">Sign In</a>
+          <a href="register.html" class="is-active" aria-current="page">Create Account</a>
+        </nav>
+      </header>
+
+      <section class="auth-card reg-card anim-scale-in" id="regCard">
+
+        <!-- ================= View 1: اختيار الدور ================= -->
+        <div class="reg-view" data-view="role">
+          <div class="reg-head reg-head--center">
+            <span class="eyebrow">Step 1 of 2 &bull; Account Type</span>
+            <h2 tabindex="-1">Select Your Registration Role</h2>
+            <p>Choose whether you are registering as a patient seeking care or a licensed physician joining our medical staff.</p>
+          </div>
+
+          <div class="role-cards">
+            <button type="button" class="role-card" data-choose="patient">
+              <span class="role-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              </span>
+              <h3>Patient Registration</h3>
+              <p>Book specialist appointments, manage your medical history &amp; allergies, and download digital prescriptions.</p>
+              <span class="role-card__link">Continue as Patient <i>&rarr;</i></span>
+            </button>
+
+            <button type="button" class="role-card role-card--doctor" data-choose="doctor">
+              <span class="role-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>
+              </span>
+              <h3>Doctor Registration</h3>
+              <p>Apply as a medical specialist. Requires degree &amp; board certificate verification by clinic administration.</p>
+              <span class="role-card__link">Continue as Doctor <i>&rarr;</i></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= View 2: Patient ================= -->
+        <div class="reg-view" data-view="patient" hidden>
+          <div class="reg-head">
+            <div>
+              <span class="eyebrow">Patient Onboarding</span>
+              <h2 tabindex="-1">Create Patient Health Account</h2>
+            </div>
+            <button type="button" class="change-role" data-goto="role">Change Role</button>
+          </div>
+
+          <form class="form-grid" id="patientForm" novalidate>
+            <div class="form-alert span-12" id="patientAlert" role="alert" hidden></div>
+
+            <div class="field span-8">
+              <label class="field__label" for="p-name">Full Name <span class="req">*</span></label>
+              <input class="input" id="p-name" type="text" placeholder="e.g., Clara Vance" autocomplete="name" maxlength="160">
+              <span class="field__error"></span>
+            </div>
+            <div class="field span-4">
+              <label class="field__label" for="p-dob">Date of Birth</label>
+              <input class="input" id="p-dob" type="date" autocomplete="bday">
+              <span class="field__error"></span>
+            </div>
+
+            <div class="field span-6">
+              <label class="field__label" for="p-email">Email Address <span class="req">*</span></label>
+              <input class="input" id="p-email" type="email" placeholder="clara.vance@example.com" autocomplete="email" inputmode="email">
+              <span class="field__error"></span>
+            </div>
+            <div class="field span-6">
+              <label class="field__label" for="p-phone">Phone Number <span class="req">*</span></label>
+              <input class="input" id="p-phone" type="tel" placeholder="+1 (555) 234-8910" autocomplete="tel">
+              <span class="field__error"></span>
+            </div>
+
+            <div class="field span-8">
+              <label class="field__label" for="p-address">Residential Address</label>
+              <input class="input" id="p-address" type="text" placeholder="742 Evergreen Terrace, Apt 4B" autocomplete="street-address" maxlength="200">
+              <span class="field__error"></span>
+            </div>
+            <div class="field span-4">
+              <label class="field__label" for="p-gender">Gender</label>
+              <select class="select" id="p-gender">
+                <option value="">Prefer not to say</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="field span-12">
+              <label class="field__label" for="p-emergency">Emergency Contact</label>
+              <input class="input" id="p-emergency" type="text" placeholder="Name and phone number" maxlength="120">
+              <span class="field__error"></span>
+            </div>
+
+            <hr class="form-divider">
+
+            <div class="field span-6">
+              <label class="field__label" for="p-pass">Password <span class="req">*</span></label>
+              <input class="input" id="p-pass" type="password" placeholder="Min 10 characters" autocomplete="new-password">
+              <span class="field__error"></span>
+            </div>
+            <div class="field span-6">
+              <label class="field__label" for="p-confirm">Confirm Password <span class="req">*</span></label>
+              <input class="input" id="p-confirm" type="password" placeholder="Repeat password" autocomplete="new-password">
+              <span class="field__error"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn--outline" data-goto="role">Back</button>
+              <button type="submit" class="btn btn--primary" id="patientSubmit">Complete Patient Registration</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ================= View 3: Doctor wizard ================= -->
+        <div class="reg-view" data-view="doctor" hidden>
+          <div class="reg-head">
+            <div>
+              <span class="eyebrow">Physician Credentialing</span>
+              <h2 tabindex="-1">Doctor Application &amp; Verification</h2>
+            </div>
+            <button type="button" class="change-role" data-goto="role">Change Role</button>
+          </div>
+
+          <ol class="stepper" id="stepper">
+            <li class="step is-active" data-step-label="1">1. Professional Profile</li>
+            <li class="step" data-step-label="2">2. Certificates Upload</li>
+            <li class="step" data-step-label="3">3. Account Credentials</li>
+          </ol>
+
+          <form id="doctorForm" novalidate>
+            <div class="form-alert" id="doctorAlert" role="alert" hidden></div>
+
+            <!-- Step 1 -->
+            <div class="step-pane form-grid" data-step="1">
+              <div class="field span-12">
+                <label class="field__label" for="d-name">Full Name (with Title) <span class="req">*</span></label>
+                <input class="input" id="d-name" type="text" placeholder="Dr. Marcus Sterling, MD" autocomplete="name" maxlength="160">
+                <span class="field__error"></span>
+              </div>
+
+              <div class="field span-4">
+                <label class="field__label" for="d-specialty">Medical Specialty <span class="req">*</span></label>
+                <select class="select" id="d-specialty">
+                  <option value="">Loading specialties...</option>
+                </select>
+                <span class="field__error"></span>
+              </div>
+              <div class="field span-4">
+                <label class="field__label" for="d-license">Medical License No. <span class="req">*</span></label>
+                <input class="input" id="d-license" type="text" placeholder="MD-99412" maxlength="50">
+                <span class="field__error"></span>
+              </div>
+              <div class="field span-4">
+                <label class="field__label" for="d-city">City <span class="req">*</span></label>
+                <input class="input" id="d-city" type="text" placeholder="Cairo" maxlength="80">
+                <span class="field__error"></span>
+              </div>
+
+              <div class="field span-6">
+                <label class="field__label" for="d-fee">Consultation Fee ($) <span class="req">*</span></label>
+                <input class="input" id="d-fee" type="number" min="0" step="1" placeholder="140">
+                <span class="field__error"></span>
+              </div>
+              <div class="field span-6">
+                <label class="field__label" for="d-slot">Appointment Length <span class="req">*</span></label>
+                <select class="select" id="d-slot">
+                  <option value="15">15 minutes</option>
+                  <option value="20">20 minutes</option>
+                  <option value="30" selected>30 minutes</option>
+                  <option value="45">45 minutes</option>
+                  <option value="60">60 minutes</option>
+                </select>
+              </div>
+
+              <div class="field span-12">
+                <label class="field__label" for="d-bio">Professional Bio</label>
+                <textarea class="textarea" id="d-bio" maxlength="1000" placeholder="Areas of focus, training and clinical interests"></textarea>
+                <span class="field__error"></span>
+              </div>
+
+              <div class="form-actions form-actions--end">
+                <button type="button" class="btn btn--primary" data-next>Next: Upload Certificates &rarr;</button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-pane" data-step="2" hidden>
+              <div class="upload-grid">
+                <div class="upload" data-upload="grad">
+                  <input type="file" id="d-grad" accept=".pdf,.jpg,.jpeg,.png" hidden>
+                  <span class="upload__icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>
+                  </span>
+                  <h3>Graduation Certificate (MD/MBBS) <span class="req">*</span></h3>
+                  <p>PDF, JPG, or PNG up to 10MB</p>
+                  <button type="button" class="btn btn--outline" data-pick>Select File</button>
+                  <span class="upload__name">No file selected</span>
+                  <span class="upload__error"></span>
+                </div>
+
+                <div class="upload" data-upload="board">
+                  <input type="file" id="d-board" accept=".pdf,.jpg,.jpeg,.png" hidden>
+                  <span class="upload__icon upload__icon--cyan">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                  </span>
+                  <h3>Professional &amp; Board Certificates <span class="req">*</span></h3>
+                  <p>Medical License / Fellowship (PDF, JPG, PNG up to 10MB)</p>
+                  <button type="button" class="btn btn--outline" data-pick>Select File</button>
+                  <span class="upload__name">No file selected</span>
+                  <span class="upload__error"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn--outline" data-prev>&larr; Previous</button>
+                <button type="button" class="btn btn--primary" data-next>Next: Account Security &rarr;</button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-pane form-grid" data-step="3" hidden>
+              <div class="field span-6">
+                <label class="field__label" for="d-email">Email Address <span class="req">*</span></label>
+                <input class="input" id="d-email" type="email" placeholder="dr.sterling@example.com" autocomplete="email" inputmode="email">
+                <span class="field__error"></span>
+              </div>
+              <div class="field span-6">
+                <label class="field__label" for="d-phone">Phone Number <span class="req">*</span></label>
+                <input class="input" id="d-phone" type="tel" placeholder="+1 (555) 234-8910" autocomplete="tel">
+                <span class="field__error"></span>
+              </div>
+              <div class="field span-6">
+                <label class="field__label" for="d-pass">Password <span class="req">*</span></label>
+                <input class="input" id="d-pass" type="password" placeholder="Min 10 characters" autocomplete="new-password">
+                <span class="field__error"></span>
+              </div>
+              <div class="field span-6">
+                <label class="field__label" for="d-confirm">Confirm Password <span class="req">*</span></label>
+                <input class="input" id="d-confirm" type="password" placeholder="Repeat password" autocomplete="new-password">
+                <span class="field__error"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn--outline" data-prev>&larr; Previous</button>
+                <button type="submit" class="btn btn--primary" id="doctorSubmit">Submit Application for Review</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- ================= View 4: Success ================= -->
+        <div class="reg-view reg-success" data-view="success" hidden>
+          <div class="success-icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="check-draw" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h2 id="successTitle" tabindex="-1">Check your inbox</h2>
+          <p id="successText"></p>
+          <div class="form-alert form-alert--ok" id="resendNote" role="status" hidden></div>
+          <div class="success-actions">
+            <button type="button" class="btn btn--outline" id="resendBtn">Resend confirmation email</button>
+            <a href="login.html" class="btn btn--primary">Go to Sign In</a>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

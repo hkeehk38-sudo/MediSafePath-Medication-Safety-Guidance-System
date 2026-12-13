@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinic Settings | MediCare Admin</title>
+
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/portal.css" />
+    <link rel="stylesheet" href="../css/patient-theme.css">
+    <link rel="stylesheet" href="../css/admin-theme.css">
+  </head>
+  <body class="pt-theme pt-inner ad-theme">
+    <div class="app">
+      <!-- ===== Sidebar ===== -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">+</div>
+          <div>
+            <div class="brand-name">MediCare Admin</div>
+            <div class="brand-sub">Operations Console</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a class="nav-link" href="Analytics.html">Analytics &amp; Reports</a>
+          <a class="nav-link" href="Doctor.html"
+            >Doctor Management <span class="nav-badge is-amber">2</span></a
+          >
+          <a class="nav-link" href="Patient.html">Patient Management</a>
+          <a class="nav-link" href="Specialty.html">Specialty Management</a>
+          <a class="nav-link" href="All-Appointments.html">All Appointments</a>
+          <a class="nav-link active" href="Clinic-Settings.html"
+            >Clinic Settings</a
+          >
+                  <a class="nav-link" href="Operations.html">System Operations</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a class="btn btn-block" href="../login.html" data-signout>Exit Admin Console</a>
+        </div>
+      </aside>
+
+      <!-- ===== Main content ===== -->
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">General Clinic Governance &amp; Settings</h1>
+            <p class="page-sub">
+              MediCare Clinic Network • Real-time performance, revenue &amp;
+              medical staffing oversight
+            </p>
+          </div>
+          <div class="header-actions">
+            <select class="select" aria-label="Reporting period">
+              <option>Full Year 2026</option>
+            </select>
+            <button class="btn" type="button" data-export="pdf">
+              Export PDF
+            </button>
+            <button class="btn btn-primary" type="button" data-export="excel">
+              Export Excel
+            </button>
+          </div>
+        </header>
+
+        <section class="card form-card">
+          <div class="card-header">
+            <h2 class="card-title">General Clinic Configuration</h2>
+          </div>
+
+          <form class="card-body" id="clinicSettingsForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="timeZoneId">Clinic Time Zone</label>
+                <select class="select" id="timeZoneId" name="timeZoneId" required>
+                  <option value="Africa/Cairo">Africa / Cairo</option>
+                  <option value="UTC">UTC</option>
+                  <option value="Europe/London">Europe / London</option>
+                  <option value="Europe/Paris">Europe / Paris</option>
+                  <option value="Asia/Riyadh">Asia / Riyadh</option>
+                  <option value="Asia/Dubai">Asia / Dubai</option>
+                  <option value="America/New_York">America / New York</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="defaultSlotMinutes">Standard Consultation Duration (minutes)</label>
+                <input class="input" id="defaultSlotMinutes" name="defaultSlotMinutes" type="number" min="5" max="120" step="5" required />
+              </div>
+              <div class="field">
+                <label for="cancelCutoffHours">Cancellation Cut-off (hours)</label>
+                <input class="input" id="cancelCutoffHours" name="cancelCutoffHours" type="number" min="0" max="72" required />
+              </div>
+              <div class="field">
+                <label for="reminderLeadHours">Appointment Reminder Lead (hours)</label>
+                <input class="input" id="reminderLeadHours" name="reminderLeadHours" type="number" min="1" max="72" required />
+              </div>
+              <div class="field">
+                <label for="minimumBookingLeadHours">Minimum Booking Lead (hours)</label>
+                <input class="input" id="minimumBookingLeadHours" name="minimumBookingLeadHours" type="number" min="0" max="72" required />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary btn-lg" type="submit">
+                Save Clinic Settings
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/portal.js"></script>
+  </body>
+</html>

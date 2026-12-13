@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirm Email | MediCare</title>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="confirm">
+  <main class="auth-page">
+    <div class="auth-shell">
+      <header class="auth-topbar anim-fade-in">
+        <a href="index.html" class="back-link">&larr; Back to MediCare Home</a>
+        <nav class="auth-switch" aria-label="Authentication">
+          <a href="login.html">Sign In</a>
+          <a href="register.html">Create Account</a>
+        </nav>
+      </header>
+
+      <section class="card account-card anim-scale-in" id="accountCard">
+        <div class="account-card__icon" id="icon">&#9993;</div>
+        <h1 id="title">Confirming your email...</h1>
+        <p id="text">One moment please.</p>
+        <div class="form-alert" id="formAlert" role="alert" hidden></div>
+        <div class="success-actions" id="actions" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

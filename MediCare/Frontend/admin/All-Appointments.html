@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Appointments | MediCare Admin</title>
+
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/portal.css" />
+    <link rel="stylesheet" href="../css/patient-theme.css">
+    <link rel="stylesheet" href="../css/admin-theme.css">
+  </head>
+  <body class="pt-theme pt-inner ad-theme">
+    <div class="app">
+      <!-- ===== Sidebar ===== -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">+</div>
+          <div>
+            <div class="brand-name">MediCare Admin</div>
+            <div class="brand-sub">Operations Console</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a class="nav-link" href="Analytics.html">Analytics &amp; Reports</a>
+          <a class="nav-link" href="Doctor.html"
+            >Doctor Management <span class="nav-badge is-amber">2</span></a
+          >
+          <a class="nav-link" href="Patient.html">Patient Management</a>
+          <a class="nav-link" href="Specialty.html">Specialty Management</a>
+          <a class="nav-link active" href="All-Appointments.html"
+            >All Appointments</a
+          >
+          <a class="nav-link" href="Clinic-Settings.html">Clinic Settings</a>
+                  <a class="nav-link" href="Operations.html">System Operations</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a class="btn btn-block" href="../login.html" data-signout>Exit Admin Console</a>
+        </div>
+      </aside>
+
+      <!-- ===== Main content ===== -->
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Clinic-Wide Appointment Ledger</h1>
+            <p class="page-sub">
+              MediCare Clinic Network • Real-time performance, revenue &amp;
+              medical staffing oversight
+            </p>
+          </div>
+          <div class="header-actions">
+            <button class="btn" type="button" data-export="pdf">
+              Export PDF
+            </button>
+            <button class="btn btn-primary" type="button" data-export="excel">
+              Export Excel
+            </button>
+          </div>
+        </header>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Clinic-Wide Appointment Ledger</h2>
+              <p class="card-sub">
+                Filter and audit all patient-doctor consultations across
+                departments.
+              </p>
+            </div>
+            <div class="table-filters">
+              <input
+                class="input"
+                id="appointmentSearch"
+                type="text"
+                placeholder="Filter loaded patients or doctors..."
+              />
+              <select
+                class="select"
+                id="statusFilter"
+                aria-label="Filter by status"
+              >
+                <option value="all">All Statuses</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="rejected">Rejected</option>
+                <option value="cancelled">Cancelled</option>
+                <option value="rescheduled">Rescheduled</option>
+                <option value="noshow">No-show</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Appt ID</th>
+                  <th>Patient</th>
+                  <th>Doctor &amp; City</th>
+                  <th>Date &amp; Time</th>
+                  <th>Fee</th>
+                  <th>Status</th>
+                  <th class="col-actions">Manage</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentRows">
+                <tr><td colspan="7" class="cell-muted">Loading appointments…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px">
+            <span id="appointmentPageInfo" class="cell-muted">Loading…</span>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-sm" id="appointmentPrev" type="button" disabled>Previous</button>
+              <button class="btn btn-sm" id="appointmentNext" type="button" disabled>Next</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/portal.js"></script>
+  </body>
+</html>
